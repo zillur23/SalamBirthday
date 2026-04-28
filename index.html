@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Salam! 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- COUNTDOWN OVERLAY -->
+    <div id="countdown-overlay">
+      <div class="star-field" id="star-field-overlay"></div>
+      <div id="count-number">10</div>
+      <div id="count-label">Getting ready for you, Salam…</div>
+    </div>
+
+    <!-- BALLOON CANVAS -->
+    <div id="balloon-canvas"></div>
+
+    <!-- MAIN SITE -->
+    <div id="main-site">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="star-field" id="star-field-hero"></div>
+
+        <div class="hero-photo-ring">
+          <div
+            class="hero-photo-placeholder"
+            style="
+              background: linear-gradient(135deg, #5c2d6e, #2c1a3e);
+              width: 100%;
+              height: 100%;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <img
+              src="img/hero.jpg"
+              alt="Salam's Photo"
+              style="
+                width: 90%;
+                height: 90%;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />
+          </div>
+        </div>
+
+        <div class="hero-tag">A very special day</div>
+        <h1>Happy Birthday,<span>Salam</span></h1>
+        <p class="hero-quote">
+          "The most beautiful people we have known are those who have known
+          defeat, known suffering, known struggle, known loss — and have found
+          their way out of the depths. These persons have an appreciation, a
+          sensitivity, and an understanding of life that fills them with
+          compassion, gentleness, and a deep loving concern."
+        </p>
+        <div class="hero-date">Today &amp; Always ✦ With Love</div>
+
+        <div class="scroll-hint">
+          <span>Scroll</span>
+          <div class="scroll-arrow"></div>
+        </div>
+      </section>
+
+      <!-- TIMELINE OF MEMORIES 
+      <section class="section memories-bg">
+        <p class="section-sub">✦ Wishing Journey ✦</p>
+        <h2 class="section-title">Best Wishes for you</h2>
+        <div class="divider"></div>
+
+        <div class="timeline">
+          <div class="memory-card">
+            <div class="memory-photo">🌅</div>
+            <div class="memory-body">
+              <div class="memory-year">A Golden Beginning</div>
+              <div class="memory-title">The Day We First Met</div>
+              <p class="memory-desc">
+                Some people walk into your life and quietly become the reason
+                you smile a little more every day. That's exactly what you did.
+              </p>
+              <span class="memory-tag">📸 Memory</span>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <div class="memory-photo">🌊</div>
+            <div class="memory-body">
+              <div class="memory-year">Adventures Together</div>
+              <div class="memory-title">Chasing Every Horizon</div>
+              <p class="memory-desc">
+                From laughing until our sides hurt to sitting in comfortable
+                silence — every moment with you has been a treasure worth
+                keeping.
+              </p>
+              <span class="memory-tag">🎞 Throwback</span>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <div class="memory-photo">🌸</div>
+            <div class="memory-body">
+              <div class="memory-year">Growth &amp; Grace</div>
+              <div class="memory-title">Watching You Bloom</div>
+              <p class="memory-desc">
+                You have grown in ways that inspire everyone around you. Your
+                strength, your kindness, your joy — they are truly something
+                special to witness.
+              </p>
+              <span class="memory-tag">💖 Milestone</span>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <div class="memory-photo">✨</div>
+            <div class="memory-body">
+              <div class="memory-year">Today &amp; Beyond</div>
+              <div class="memory-title">The Best is Yet to Come</div>
+              <p class="memory-desc">
+                This birthday isn't just a page turning — it's the start of a
+                whole new beautiful chapter, and we're so grateful to be part of
+                your story.
+              </p>
+              <span class="memory-tag">🌟 New Chapter</span>
+            </div>
+          </div>
+        </div>
+      </section>  -->
+
+      <!-- WISHING CARDS -->
+      <section class="section wishes-bg">
+        <p class="section-sub">✦ Open a Wish ✦</p>
+        <h2 class="section-title">Wishes for Salam</h2>
+        <div class="divider"></div>
+        <p class="wish-hint">Tap any card to reveal a wish</p>
+
+        <div class="cards-grid" id="wish-grid"></div>
+      </section>
+
+      <!-- PHOTO GALLERY -->
+      <section class="gallery-section">
+        <p class="section-sub">✦ Captured Moments ✦</p>
+        <h2 class="section-title">Our Gallery</h2>
+        <div class="divider"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <!-- Lightbox -->
+      <div id="lightbox" onclick="closeLightbox(event)">
+        <div id="lightbox-inner">
+          <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+          <div id="lightbox-img"></div>
+          <div id="lightbox-caption"></div>
+        </div>
+      </div>
+
+      <!-- MESSAGES FROM FRIENDS 
+      <section class="section messages-bg">
+        <p class="section-sub" style="color: rgba(255, 255, 255, 0.4)">
+          ✦ From the Heart ✦
+        </p>
+        <h2 class="section-title">Messages from Friends</h2>
+        <div class="divider"></div>
+
+        <div class="messages-grid">
+          <div class="msg-card">
+            <div class="msg-quote-mark">"</div>
+            <p class="msg-text">
+              Salam, you bring warmth and light wherever you go. May this year
+              be filled with as much joy as you've given all of us. Wishing you
+              the absolute best, always.
+            </p>
+            <div class="msg-author">— A dear friend 💛</div>
+          </div>
+
+          <div class="msg-card">
+            <div class="msg-quote-mark">"</div>
+            <p class="msg-text">
+              May Allah bless you with endless happiness, good health, and
+              success in everything you do. You deserve the whole world, Salam.
+              Happy birthday!
+            </p>
+            <div class="msg-author">— With prayers &amp; love 🤲</div>
+          </div>
+
+          <div class="msg-card">
+            <div class="msg-quote-mark">"</div>
+            <p class="msg-text">
+              Years go by but your spirit only grows brighter. Here's to you —
+              the one who makes every room feel like home. We love you so much!
+            </p>
+            <div class="msg-author">— Your biggest fans 🎉</div>
+          </div>
+        </div>  
+
+        <!-- LEAVE A MESSAGE FORM 
+        <div class="msg-form">
+          <h3>Leave Your Message 💌</h3>
+          <input type="text" id="msg-name" placeholder="Your name" />
+          <textarea
+            id="msg-body"
+            placeholder="Write your birthday message, prayer, or toast for Salam…"
+          ></textarea>
+          <button class="btn-send" onclick="submitMessage()">
+            Send with Love ✉️
+          </button>
+          <div
+            id="msg-confirm"
+            style="
+              text-align: center;
+              margin-top: 16px;
+              color: var(--gold);
+              font-size: 14px;
+              opacity: 0;
+              transition: opacity 0.5s;
+            "
+          ></div>
+        </div>
+      </section>   -->
+
+      <!-- VIRTUAL BIRTHDAY CAKE -->
+      <section class="section cake-section">
+        <p class="section-sub">✦ Make a Wish ✦</p>
+        <h2 class="section-title">Blow Out the Candles!</h2>
+        <div class="divider"></div>
+
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+          "
+        >
+          <div class="candles-row" id="candles-row">
+            <div class="candle">
+              <div class="flame" id="f1"></div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" id="f2"></div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" id="f3"></div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" id="f4"></div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" id="f5"></div>
+              <div class="candle-body"></div>
+            </div>
+          </div>
+
+          <div class="cake-wrap" onclick="blowCandles()">
+            <span class="cake-emoji">🎂</span>
+          </div>
+
+          <p class="cake-instruction" id="cake-hint">
+            Tap the cake to blow out the candles! 🌬️
+          </p>
+        </div>
+      </section>
+
+      <!-- PERSONAL LETTER -->
+      <section class="section letter-section">
+        <p class="section-sub">✦ From Me to You ✦</p>
+        <h2 class="section-title">A Letter for Salam</h2>
+        <div class="divider"></div>
+
+        <div class="letter-paper">
+          <div class="letter-date">On this beautiful day…</div>
+
+          <p>Dear Salam,</p>
+
+          <p>
+            Where do I even begin? You are one of those rare souls who makes the
+            world a genuinely better place just by being in it. Your laugh is
+            contagious, your kindness is endless, and your spirit — oh, your
+            spirit — is something that can't quite be put into words, no matter
+            how hard I try.
+          </p>
+
+          <p>
+            I've watched you navigate life with such grace and courage. On the
+            hard days, you never gave up. On the good days, you made sure
+            everyone around you felt the joy too. That's who you are, Salam — a
+            giver, a light, an anchor for the people lucky enough to know you.
+          </p>
+
+          <p>
+            Today, as you blow out your candles and make your wish, I want you
+            to know that the people who love you are wishing right alongside
+            you. We wish you peace that runs deep, happiness that lasts long,
+            and dreams that come true one by one — because you deserve every
+            single one of them.
+          </p>
+
+          <p>
+            May this year be your most beautiful yet. May Allah shower you with
+            blessings, protect you always, and fill your days with moments that
+            take your breath away. You are so dearly loved.
+          </p>
+
+          <p>Happy birthday, Salam. From the bottom of my heart.</p>
+
+          <div class="letter-sig">With all the love in the world,</div>
+          <div class="letter-sig" style="margin-top: 8px">
+            Your friend, forever 🌸
+          </div>
+          <div class="letter-heart">💛</div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        Made with <span>♥</span> for Salam &mdash; Today and Always
+      </footer>
+    </div>
+    <!-- /main-site -->
+
+    <!-- Script link -->
+    <script src="script.js"></script>
+  </body>
+</html>
